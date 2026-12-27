@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you cite this preprint or reproducibility package, please use the following metadata."
+title: "Exact Third-Layer Smith Reduction for Resonant Commutators of Structured p-Adic Matrices"
+type: software
+authors:
+  - given-names: Oleksandr
+    family-names: Kiselov
+    email: kes10836@gmail.com
+    affiliation: "Independent Researcher, Ukraine"
+version: "1.1.0"
+date-released: "2026-12-27"
+license: MIT
+keywords:
+  - Smith normal form
+  - local rings
+  - p-adic matrices
+  - cyclotomic lattices
+  - resonant commutators
+  - modular permutation unitaries

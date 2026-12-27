@@ -1,0 +1,608 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,float}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small OLEKSANDR KISELOV}
+\fancyhead[R]{\small Third-layer Smith reduction}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Rp}{\mathbb Z/p^3\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\vp}{v_p}
+\newcommand{\vpi}{v_\pi}
+\newcommand{\snf}{\operatorname{SNF}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\ad}{ad}
+\setcounter{MaxMatrixCols}{15}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Exact Third-Layer Smith Reduction for Resonant Commutators of Structured p-Adic Matrices},pdfauthor={OLEKSANDR KISELOV}}
+\title{\bfseries Exact Third-Layer Smith Reduction for Resonant Commutators of Structured \(p\)-Adic Matrices}
+\author{\textsc{OLEKSANDR KISELOV}\\[-1pt]\small Independent researcher, Ukraine}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each prime \(p\ge5\), we study a canonical pair of integer matrices \(A,B=A^T\) of order \(N=p(p+1)\), constructed from two modular affine digits and a blockwise wrap operation. Every mixed word of length \(l\) has exact \(p\)-adic valuation \(k(l)=l-1-\lfloor l/(p-1)\rfloor\); at lengths \(m=q(p-1)\) its normalized leading matrix is a nonzero scalar multiple of the all-ones matrix. We derive a uniform bound on surviving wraps and retain the nonlinear group correction required at third precision when the group step is one. Our main result is the saturation, for every \(p\ge5\), of a three-family feature matrix \(\Omega=[U,E_AU,E_BU]\) of width \(3(p+2)\). Consequently the third-precision normalized Smith form of a homogeneous resonant Lie polynomial, or its corresponding product of group commutators, equals that of a \(3(p+2)\)-square arrowhead matrix with appended zeros. We prove a termwise locality law for double wraps on a positive-degree polynomial flag, and exhibit counterexamples to determination of the third layer from the first two. Local moments are computable using \(O(p^3)\) arithmetic operations and \(O(p^2)\) live scalar storage. Exact verification scripts accompany the manuscript. At the matched register modulus \(p^{t+3}\), the three Smith multiplicities also determine the exact spectrum and entanglement fidelity of the corresponding modular permutation unitary. The results concern this specified structured family and finite-ring precision, not arbitrary matrix groups or quantum computational speedup.
+\end{abstract}
+\noindent\textbf{Keywords:} Smith normal form; local rings; cyclotomic lattices; arithmetic resonance; structured matrices; commutators.
+
+\section{Introduction}
+Local Smith invariants record the levels at which a linear operator vanishes modulo successive prime powers. General algorithms for sparse and structured matrices over local rings are well developed, including black-box methods \cite{elsheikh}. For a specified family, however, an exact low-dimensional carrier can reveal the surviving directions before any large matrix is formed.
+
+We address whether the first three normalized Smith layers of resonant matrix commutators admit a fixed, explicit carrier of size linear rather than quadratic in \(p\). We establish an exact valuation law, a uniform wrap budget, an all-prime saturated feature theorem, an exact compact Smith equivalence, and a termwise restriction on double wraps. The Smith equivalence given a saturated carrier and the residual block rank identity are standard elimination principles. Our structural contribution is the factorization and the all-prime saturation argument. The exact size reduction should not be confused with a measured runtime improvement.
+
+\section{Canonical family and normalized operators}
+Let \(p\ge5\) be prime, \(n=p-1\), \(b=p+1\), \(N=pb\), \(d=p+2\). Write \([a]_j\) for the least nonnegative residue modulo \(j\). For \(0\le y,x<p\), \(0\le u,v\le p\), set
+\begin{align}
+ S_{yx}&=p[y+x]_p+[y+2x]_p+1,\\
+ r_u&=[-u]_p\quad(u<p),\qquad r_p=p,\\
+ (M_A)_{(y,u),(x,v)}&=S_{yx}+r_u+v,\\
+ A_{(y,u),(x,v)}&=1+[M_{A,(y,u),(x,v)}-1]_{p^2},\\
+ B&=A^T,\quad M_B=M_A^T,\quad E_X=(X-M_X)/p^2\quad(X=A,B).
+ \label{eq:family}
+\end{align}
+The wraps \(E_X\) are integral with entries \(0,-1\), and \(E_B=E_A^T\).
+
+Let \(e=\one_N\), \(c_{(y,u)}=u\), \(d_{0,(y,u)}=\mathbf1_{u=p}-\mathbf1_{u=0}\). Form \(U\in\mathbb Z^{N\times d}\) from the \(p\) block indicators, \(c\), and \(d_0\), in that order. Since \(r_u=p-u+pd_{0,(y,u)}\),
+\begin{equation}
+ M_X=U L_X U^T,\qquad L_A=
+ \begin{pmatrix}S+pJ_p&\one_p&0\\-\one_p^T&0&0\\p\one_p^T&0&0\end{pmatrix},
+ \qquad L_B=L_A^T,\label{eq:U}
+\end{equation}
+where \(J_a=\one_a\one_a^T\).
+
+Define \(k(l)=l-1-\lfloor l/n\rfloor\) for \(l\ge1\), and take \(m=qn\), \(q\ge1\), \(k=k(m)\). Let \(P=\sum_i a_i P_i\) be an integral homogeneous Lie polynomial of fixed multidegree and length \(m\), expressed as a sum of binary bracket trees. For the group version take \(T_X=I+p^sX\), \(s\ge1\), replace brackets by \([g,h]=ghg^{-1}h^{-1}\), and use \(G=\prod_i G_i^{a_i}\) in any fixed order. Put \(t=ms+k\). We study
+\[
+ D_{\rm L}=P(A,B)/p^k\bmod p^3,\qquad
+ D_{\rm G}=(G-I)/p^t\bmod p^3.
+\]
+Integrality follows below. Write \((u_D,r_D,w_D)\) for the counts of Smith entries associated to \(1,p,p^2\) over \(\Rp\); the others are zero in that ring, not necessarily zero over \(\mathbb Q\).
+
+\section{Cyclotomic word law}
+\begin{theorem}[Exact word depth]\label{thm:word}
+Every mixed word \(W=X_l\cdots X_1\) in \(A,B\) has \(\vp(W)=k(l)\), where the valuation of a matrix is the minimum of its entry valuations. At \(l=qn\),
+\begin{equation}
+ \begin{gathered}p^{-k(l)}W\equiv (-1)^{q+1}\prod_{j=0}^{l-1}\alpha_{X_{j+1}}\rho_{X_{j+1}}^{-j}J_N\pmod p,\\(\alpha_A,\rho_A)=(1,-2),\quad(\alpha_B,\rho_B)=(2,-1/2).\end{gathered}
+ \label{eq:scalar}
+\end{equation}
+The scalar is nonzero in \(\Fp\).
+\end{theorem}
+\begin{proof}
+Let \(\zeta\) be a primitive \(p\)-th root, \(\pi=1-\zeta\), \(\OO=\Zp[\zeta]\), with \(\vpi(\pi)=1\). Then \(\vpi(p)=n\) and \(p/\pi^n\equiv-1\pmod\pi\) by Wilson's theorem. Evaluation at \(1,\zeta\) identifies \(\Zp^p\) with the lattice
+\[
+ \mathcal L=\{(a,z)\in\Zp\oplus\OO:a\bmod p=z\bmod\pi\},
+ \qquad h\mapsto \left(\sum h_y,\sum h_y\zeta^y\right).
+\]
+Indeed two evaluations determine a polynomial of degree at most \(p-1\), and different lifts of \(z\) differ by a multiple of \(1+T+\cdots+T^{p-1}\), changing \(a\) by a multiple of \(p\).
+
+For \(S_A=S,S_B=S^T\) put \((\alpha,\beta)=(1,2)\) or \((2,1)\), respectively, and \(\sigma_v(\zeta)=\zeta^v\). Summation of the affine digits gives
+\begin{equation}
+ a'=\lambda_0a,\quad
+ z'=-\frac p{1-\zeta^{\alpha^{-1}}}\sigma_{-\beta/\alpha}(z)
+    -\frac{p^2}{1-\zeta}\sigma_{-1}(z),\quad\lambda_0=p(p^2+1)/2 .
+ \label{eq:cyclo}
+\end{equation}
+For example change variables \(j=[\alpha y+\beta x]_p\) and use
+\(\sum_{j=0}^{p-1}(j+1)\zeta^{aj}=-p/(1-\zeta^a)\), \(a\ne0\).
+The first coefficient has valuation \(n-1\), the second \(2n-1\). Thus a nonzero cyclic coordinate gains exactly \(n-1\); on a leading coefficient at depth \(j\) the first term multiplies by \(\alpha\rho^j\), \(\rho=-\beta/\alpha\).
+
+Split the full space as \(H\oplus K_0\) (block constants and within-block zero sums, possible since \(b\) is a unit). Let \(R_X,C_X\) be the repeated row and column offsets of \(M_X\); both have block mean \(p/2\), and superscript \(c\) denotes centering. From the additive lift,
+\begin{align}
+ h'&=bS_Xh+pb\,a\one_p+\ell_X(k_0)\one_p,\quad
+ k_0'=bR_X^c a, \nonumber\\
+ a'&=\lambda' a+p\ell_X(k_0),\qquad
+ \lambda'=b\lambda_0+p^2b,\qquad \ell_X(k_0)=C_X^Tk_0 .
+ \label{eq:magnet}
+\end{align}
+The cyclic coordinate follows \eqref{eq:cyclo} multiplied by \(b\).
+Since \(\ell_X(R_Y^c)\in p^2\Zp\) (one factor from summing over blocks and another from \(\sum_{u=0}^p u^2=0\bmod p\)), iteration gives \(a_l\in p^l\Zp\), \(k_{0,l}\in p^{l-1}K_0\). The cyclic depth increases by \(l(n-1)\). With \(l(n-1)-nk(l)=n-(l\bmod n)\), lattice compatibility gives divisibility of every pure lift word \(M_W\) by \(p^{k(l)}\).
+
+A term of a full word with \(j\ge1\) wraps and \(a\) nonempty pure runs of lengths \(l_i\) has valuation at least
+\[
+ 2j+\sum_i k(l_i)
+ =l+j-a-\sum_i\lfloor l_i/n\rfloor
+ \ge l-1-\lfloor(l-j)/n\rfloor\ge k(l).
+\]
+At \(l=qn\) all such terms vanish after normalization modulo \(p\). For an elementary input column the initial cyclic leading coefficient is one (\(b\equiv1\bmod p\)). The normalized pure output has cyclic depth exactly \(n\), block-constant reduction a constant, and zero \(K_0\) part. Its constant is \(-z_{\rm out}/p\bmod\pi\), by the lattice condition after division by \(p\). Iterating the leading coefficients gives \eqref{eq:scalar}. For \(l=qn+r\), \(1\le r<n\), append any word of length \(n-r\): \(k(l)+k(n-r)=k((q+1)n)\). Stricter divisibility would contradict the nonzero resonance. 
+\end{proof}
+\begin{remark}
+The scalar of a Lie polynomial can vanish by cancellation. For the comb \(\ad_A^{m-1}B\), however, shifting \(B\) one place to the left multiplies the scalar by \(4\), so the binomial expansion gives a nonzero multiple of \((1-4)^{m-1}\).
+\end{remark}
+
+\section{Local moments and wrap budget}
+Let \(H_i\subset\Fp^N\) consist of block-constant polynomials in \(y\) of degree at most \(i\), \(0\le i\le n\). Under the cyclic coordinate \(H_i\) is the preimage of \(\pi^{n-i}\OO/p\OO\): expand \(\zeta^y=(1-\pi)^y\) and use \(\sum_y y^j=0\) for \(0\le j<n\), then compare dimensions. A normalized pure run \(V=M_W/p^{k(l)}\), \(r=l\bmod n\), gains cyclic depth at least \(n-r\). Its block reduction lies in \(H_r\); the other part lies in \(\Fp c\), vanishing for \(l\ge n\).
+
+The recurrence \eqref{eq:magnet} gives stronger moment bounds. Set \(f=\lfloor l/n\rfloor,\ \lambda=\lambda'/p\). The normalized magnetic sum is divisible by \(p^{f+1}\) and the centered part by \(p^f\). If the input satisfies \(e^Tx=c^Tx=0\bmod p\), these bounds increase to \(p^{f+2}\) and \(p^{f+1}\), respectively (for the centered part of a length-one run only the first moment is needed). Indeed
+\[
+ a_l/p^l\equiv\lambda^{l-1}(\lambda a_0+\ell_{X_1}(k_{0,0}))\pmod p,
+\]
+because the two-step feedback coefficient is divisible by \(p^3\). Both input moments annihilate the displayed leading term. The centered bound follows from \(k_{0,l}=bR_{X_l}^c a_{l-1}\).
+
+\begin{lemma}[Wrap moments]\label{lem:moments}
+For the block-indicator matrix \(V_H\), over \(\Fp\),
+\begin{align*}
+ e^TE_AV_H&=(-x)_x,& V_H^TE_Ae&=(-1)_y,\\
+ c^TE_AV_H&=0,& V_H^TE_Ac&=(-(y+2)(y+3)/2)_y,\\
+ e^TE_Ac&=c^TE_Ae=c^TE_Ac=0.
+\end{align*}
+The block projection of \(E_X H_j\) lies in \(H_{\min(j+1,n)}\), and that of \(E_Xc\) lies in \(H_2\). Consequently the first moment of \(E_X H_j\) vanishes for \(j\le n-2\) and both for \(j\le n-3\), also with \(c\) added to the input.
+\end{lemma}
+\begin{proof}
+Wraps occur only on \(Q=[y+x]_p=p-1,p-2\). At fixed \(y\), the two input blocks have indices \(x_1=[-1-y]_p,x_2=[-2-y]_p\). Put \(k_A=[-2-y]_p,\ k_B=[y-1]_p\); set \(k_2=[k_X-2]_p\) for \(A\), \([k_X-1]_p\) for \(B\). The negative wrap counts in a row of the two blocks are
+\begin{equation}
+ C_1(r)=\min(p+1,k_X+r+1),\quad C_2(r)=\max(0,k_2+r-p+1),
+ \label{eq:counts}
+\end{equation}
+with \(r=r_u\) for \(A\), \(r=u\) for \(B\). This follows directly from the threshold \(pQ+[y+2x]_p+r_u+v\ge p^2\); \(r_u\) permutes \(0,\ldots,p\).
+Summing the counts over this interval gives \(k_X+1-k_X(k_X+1)/2\) and \((k_2+1)(k_2+2)/2\) modulo \(p\). Their leading quadratic coefficients cancel on multiplication by the values at \(x_1,x_2\) of a polynomial of degree \(j\). For \(A\) the total count sum is \(1\), for \(B\) it is \(y\) modulo \(p\).
+The weighted sum uses \(F(a)=\sum_{v=0}^p v\max(0,a+v-p)\equiv-a(a^2-1)/6\pmod p\).
+The weighted negative-wrap moment with the sign of \(E_A\) is \(F(k_A)-F(k_2+1)=-k_A(k_A-1)/2\), and the transpose weighted moment is zero since \(k_2+1\equiv k_B\) and \(r_u\equiv-u\). Finally, at fixed \(u,v\), the sum of wrap indicators over \(x,y\) is \(r_u+v\), using independence of the two affine digits. Thus the global weighted moments vanish by sums of first and second powers. The moment bounds follow by summing polynomials of degree less than \(n\).
+\end{proof}
+\begin{lemma}[Sandwich cancellation]\label{lem:sandwich}
+Let \(L,R\) be normalized nonempty pure runs of length residues \(a,b_1\) modulo \(n\). Then
+\[
+ LE_XR\equiv0\pmod p\ (a+b_1\le n-2),\qquad
+ LE_XR\bmod p\in\Fp J_N\ (a+b_1=n-1).
+\]
+\end{lemma}
+\begin{proof}
+The right block reduction lies in \(H_{b_1}\), with possible ramp only for \(b_1\ge1\). After the wrap it has block degree at most \(b_1+1\). The final cyclic depth is at least \(2n-b_1-1-a\). For \(a+b_1\le n-2\) this is at least \(n+1\). The final magnetic sum divided by \(p\) and the centered part vanish modulo \(p\): if the left length is at least \(n\), use the basic bounds; otherwise \(a\ge1,b_1\le n-3\), giving both extra moments. The lattice criterion yields zero. When \(a+b_1=n-1\) the cyclic depth is at least \(n\), giving constants in the block reduction. The centered part vanishes by the same bounds or, for a length-one left run, the first moment alone. Transpose the argument for the row space, proving the scalar claim.
+\end{proof}
+\begin{theorem}[Uniform wrap budget]\label{thm:budget}
+For \(2\le L_0\le m+q+1\), at precision \(p^{t+L_0}\) every associative term in the group expansion with more than \(\max(1,2L_0-4)\) wraps vanishes. The analogous bound holds for \(D_{\rm L}\) at normalized precision \(p^{L_0}\). At second precision any surviving wrap correction has the form \(p\gamma J_N\).
+\end{theorem}
+\begin{proof}
+Consider a term of degree \(l\ge m\), \(j\ge1\) wraps and \(a>0\) nonempty pure runs. Put
+\[
+ \epsilon=j+1-a,\quad \delta=\lfloor l/n\rfloor-\sum_i\lfloor l_i/n\rfloor,\quad
+ \tau=l\bmod n,\quad W=s(l-m)+k(l)-k(m).
+\]
+Basic excess valuation over \(t\) is \(W+\epsilon+\delta\). The sum of run residues is \(n\delta+\tau-j\), with \(0\le\delta\le j\). There are at least \(j-2\epsilon\) isolated interior wraps: \(\epsilon\) counts endpoint wraps plus the excess above one in each internal gap. Match edges among the isolated wraps in the path of pure runs, obtaining at least \(\lceil j/2\rceil-\epsilon\) disjoint pairs. Each bad edge consumes residue sum at least \(n-1\); each good edge supplies a factor \(p\) by Lemma~\ref{lem:sandwich}, independently of the other matched edges. Thus the excess is at least
+\begin{equation}
+ W+\epsilon+\delta+\max\left(0,\lceil j/2\rceil-\epsilon-
+ \left\lfloor\frac{n\delta+\tau-j}{n-1}\right\rfloor\right).
+ \label{eq:budget}
+\end{equation}
+For \(l=m\), \(\tau=0,\delta\ge1\). For \(j\ge2\), either \(\delta=j\) or the floor is at most \(\delta-1\); both give excess at least \(\lceil j/2\rceil+1\). For \(l>m\), \(W\ge s+1\ge2\) and the floor is at most \(\delta+1\), giving the same bound. In addition any wrap with \(l>m\) contributes at least one extra factor beyond \(W\): if \(\epsilon+\delta=0\), all wraps are isolated with residue sum \(\tau-j\le n-2\). All-wrap words have excess at least \(2m-k(m)=m+q+1\). This proves the budget. At degree \(m\) and second precision the sole possible surviving wrap is isolated and has neighboring run residues summing to \(n-1\); apply the scalar sandwich identity. For Lie words take \(l=m,W=0\).
+\end{proof}
+
+\section{Third precision and the common feature space}
+\begin{lemma}[Exact retained expansion]\label{lem:retained}
+In the normalized Lie operator at precision \(p^3\), at most two wraps survive; if there are two they must have nonempty pure runs at both ends. The group operator has the same retained Lie terms plus, only for \(s=1\), a pure-lift group correction \(pJ(P;M_A,M_B)/p^k\). Here \(J\) is the coefficient at formal degree \(m+1\) of the group tree, summed with its integral weights.
+\end{lemma}
+\begin{proof}
+The wrap budget for \(L_0=3\) gives \(j\le2\). For a two-wrap word with an endpoint wrap, \(\epsilon\ge1,\delta\ge1\). If both equal one, there is one isolated interior wrap in addition to the endpoint, the residues sum to \(n-2\), and its sandwich is zero modulo \(p\). For the other cases the basic excess is at least three. An individual group tree in formal variable \(z\) has expansion \(I+z^m P+z^{m+1}J+O(z^{m+2})\): at each node,
+\[
+ [G,H]-I=(GH-HG)G^{-1}H^{-1}.
+\]
+If the children expand to \(I+z^a P_1+z^{a+1}J_1+\cdots\) and \(I+z^b P_2+z^{b+1}J_2+\cdots\), the recursion is
+\begin{align}
+ P&=[P_1,P_2],\\
+ J&=[J_1,P_2]+[P_1,J_2]
+   -\mathbf1_{a=1}P P_1-\mathbf1_{b=1}P P_2 .
+ \label{eq:J}
+\end{align}
+At leaves \(J=0\). This follows by retaining the next power in the displayed group identity. Substitute \(z=p^s\). Degrees \(l\ge m+2\) have \(W\ge4\), and degree \(m+1\) has \(W=s+1\), so only \(s=1\) matters; even one wrap adds an extra factor. The group product adds the normalized individual tree contributions since \(t\ge3\), so products of corrections vanish at precision \(p^{t+3}\), also for negative integral powers. Formal inverse expansions converge in the \(p\)-adic topology and all discarded terms have the stated divisibility.
+\end{proof}
+Define
+\[
+ \Omega=[\,U,\ E_AU,\ E_BU\,].
+\]
+Retained pure words and words with interior wraps have left and right factors \(U,U^T\) by \eqref{eq:U}. A single endpoint wrap has left or right factor \(E_XU\) or \(U^TE_X\), respectively. A uniform integral factorization after normalization requires more than rational column-span containment. The following theorem supplies the necessary saturation.
+
+\begin{theorem}[Saturation for every prime]\label{thm:saturation}
+For the family \eqref{eq:family}, \(\rank_{\Fp}(\Omega\bmod p)=3(p+2)\).
+\end{theorem}
+\begin{proof}
+Suppose a relation among these columns is zero over \(\Fp\). In coordinates it can be written
+\begin{align*}
+ f_y+\gamma u+\eta d_{0,(y,u)}
+ &= -[E_A(g_x+\beta v+\chi d_0)]_{(y,u)}\\
+ &\quad-[E_B(h_x+\phi v+\psi d_0)]_{(y,u)} .
+\end{align*}
+Here \(f_y,g_x,h_x\) are arbitrary block constants and the six Greek variables are common scalars. All computations in the proof are modulo \(p\), except the inequalities specifying a tail.
+
+First suppose \(p\ge13\). For \(2\le y\le p-4\), put \(k_0=p-2-y,\ z=u-k_0\). On \(1\le u\le p-1\), write \(g_1=g_{k_0+1},g_2=g_{k_0}\), \(h_1=h_{k_0+1},h_2=h_{k_0}\) (local abbreviations). Direct tail sums of the input affine-plus-endpoint functions in the two blocks give the following four contributions to the right side:
+\begin{align*}
+ A_1&=\begin{cases}g_1&z\le0,\\g_1(1-z)-\beta z(z-1)/2+\chi&z\ge1,\end{cases}\\
+ A_2&=\begin{cases}g_2(-z-1)-\beta(z+2)(z+1)/2+\chi&z\le-2,\\0&z\ge-1,\end{cases}\\
+ B_1&=\begin{cases}h_1&z\ge3,\\h_1(z-2)+\phi(3-z)(2-z)/2+\psi&z\le2,\end{cases}\\
+ B_2&=\begin{cases}h_2(z-3)+\phi(4-z)(3-z)/2+\psi&z\ge4,\\0&z\le3.\end{cases}
+\end{align*}
+For example the first \(A\)-tail starts at \(z\) when positive and the second at \(p+z+2\). A positive tail contains row \(p\) but not row zero, giving endpoint weight \(\chi\). In a \(B\)-tail the input coordinate is congruent to the negative of the summed \(r\)-coordinate, giving the sign of \(\phi\); the endpoint weight is \(\psi\). Complete tails have value the block constant, since coordinate and endpoint sums vanish modulo \(p\).
+
+The left side is affine on the interior; its centered second differences vanish. For the six indicated centers, the differences of \(A_1+A_2+B_1+B_2\) are
+\[
+\begin{array}{c|l}
+ z&\Delta^2\\\hline
+ -3&-\beta+\phi\\
+ -2&-\beta-\chi+\phi\\
+ -1&\chi+\phi+g_2\\
+ 0&\chi+\phi-g_1\\
+ 2&-\beta+\phi-\psi\\
+ 3&-\beta+2\psi-h_1+h_2
+\end{array}
+\]
+For \(k_0=5,6\) all needed positions are interior since \(p\ge13\). Hence \(\beta=\phi,\ \chi=\psi=0,\ g_1=\phi,\ g_2=-\phi\) on both blocks. The shared coordinate \(g_6\) forces \(2\phi=0\), and therefore all four input ramp and endpoint variables vanish.
+
+With these variables zero, at every \(2\le k_0\le p-4\) the difference at \(z=0\) gives \(g_1=0\); the first difference from \(z=-1\) to \(z=0\) gives \(h_1=\gamma\). Thus
+\[
+ g_x=0,\quad h_x=\gamma\qquad(3\le x\le p-3).
+\]
+The only remaining unknowns apart from \(f_y\) are
+\[
+ (g_0,g_1,g_2,g_{p-2},g_{p-1},
+ h_0,h_1,h_2,h_{p-2},h_{p-1},\gamma,\eta),
+\]
+where the subscripts are again global. Subtract the equation at \((y,1)\) from that at \((y,u)\). Its coefficients are obtained by substituting the generic values above into the two counts \eqref{eq:counts} and subtracting the affine baseline \(\gamma u+\eta d_0\). For the twelve pairs
+\[
+\begin{gathered}
+ (0,0),(0,2),(0,p-2),(0,p-1),(0,p),(1,0),\\
+ (p-4,p-4),(p-4,p),(p-3,0),(p-3,p-4),(p-2,0),(p-2,4)
+\end{gathered}
+\]
+the resulting integer coefficient matrix reduced modulo \(p\) is the reduction of
+\begin{equation}
+ {
+ M_*=\begin{pmatrix}
+0&0&0&4&-2&0&0&0&0&-1&1&1\\
+0&0&0&-1&0&0&0&0&1&0&-1&0\\
+0&0&0&4&0&0&0&0&-3&0&3&0\\
+0&0&0&4&-1&0&0&0&-2&0&2&0\\
+0&0&0&1&0&0&0&0&-1&0&1&-1\\
+0&0&0&-3&0&0&0&0&-1&0&0&1\\
+0&0&0&0&0&0&0&-9&0&0&9&0\\
+0&0&1&0&0&0&0&-5&0&0&5&-1\\
+0&1&1&0&0&0&0&-1&0&0&1&1\\
+0&5&5&0&0&0&-8&3&0&0&5&0\\
+2&1&0&0&0&0&-1&0&0&0&1&1\\
+-3&-3&0&0&0&1&2&0&0&0&-3&0
+\end{pmatrix}.}
+ \label{eq:boundary}
+\end{equation}
+All entries are obtained from the two integer threshold functions, so the displayed congruence holds for each \(p\ge13\) (including \(13\)). Integer elimination yields \(\det M_*=144\ne0\bmod p\). Hence all remaining unknowns vanish, and the original relation yields \(f_y=0\).
+
+For the three remaining primes \(p=5,7,11\), consider the minor using all \(3d\) columns of \(\Omega\) and the following rows, numbered from zero by \(y(p+1)+u\):
+\begin{quote}\small
+\(p=5:\) 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 22, 24, 25.
+
+\(p=7:\) 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 18, 23, 24, 30, 31, 32, 33, 37, 40, 41, 44, 48.
+
+\(p=11:\) 0, 1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 24, 25, 26, 35, 36, 37, 46, 48, 49, 57, 60, 61, 68, 72, 73, 79, 84, 90, 95, 96, 97, 101, 108, 109, 112, 120.
+\end{quote}
+Their determinants modulo the respective primes are \(1,6,8\), by substitution into \eqref{eq:family} and \eqref{eq:U} and finite field elimination. These are finite explicit certificates; code verifies each. All primes have now been covered.
+\end{proof}
+
+\begin{theorem}[Exact compact Smith reduction]\label{thm:main}
+For \(D=D_{\rm L}\) or \(D_{\rm G}\) there is a unique coefficient matrix \(K\) over \(\Rp\) with
+\begin{equation}
+ D=\Omega K\Omega^T,\qquad
+ K=\begin{pmatrix}C&p^2R_e\\p^2L_e&0\end{pmatrix},
+ \quad C\in M_d(\Rp),\
+ R_e\in\Fp^{d\times2d},\
+ L_e\in\Fp^{2d\times d}.
+ \label{eq:K}
+\end{equation}
+Consequently, over \(\Rp\),
+\begin{equation}
+ \boxed{\snf(D)=\snf(K)\oplus 0^{N-3(p+2)}.}
+ \label{eq:main}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:retained} and \eqref{eq:U} give the factorization before normalization: every retained term is carried by \(\Omega\), with the central block containing all terms with pure endpoints (and the pure degree-\(m+1\) correction for \(s=1\)). Each endpoint term contains one wrap and has normalized excess at least two since \(\epsilon,\delta\ge1\). No exterior-to-exterior term survives. By Theorem~\ref{thm:saturation}, a left inverse of \(\Omega\) exists over \(\Zp\). Applying it on both sides of each term shows that its compact coefficients have the same required divisibility before dividing by \(p^k\). Thus normalization is legitimate integrally, not merely in a rational span. The same left inverse proves uniqueness modulo \(p^3\). The unit minor also gives \(Q\in GL_N(\Zp)\) with \(Q\Omega=(I_{3d},0)^T\); hence \(QDQ^T=\operatorname{diag}(K,0)\). Reducing modulo \(p^3\) proves \eqref{eq:main}.
+\end{proof}
+
+\begin{corollary}[Arrowhead rank law]
+Eliminate valuation-zero and valuation-one pivots of \(C\), with counts \(u_C,r_C\), using invertible row and column operations and applying these to its endpoint couplings. Let \(p^2J\) be the residual core and \(L_r,R_r\) the residual couplings without \(p^2\). For bases \(X_0,Y_0\) of \(\ker(R_r^T),\ker(L_r)\), respectively, over \(\Fp\),
+\[
+ u_D=u_C,\qquad r_D=r_C,\qquad
+ w_D=\rank L_r+\rank R_r+\rank(X_0^T JY_0).
+\]
+\end{corollary}
+\begin{proof}
+A pivot at valuation \(v=0,1\) induces an exterior-to-exterior correction divisible by \(p^{4-v}\), hence zero modulo \(p^3\). After clearing these pivots the remaining block is \(p^2[J,R_r;L_r,0]\). Field row and column elimination on the two endpoint couplings leaves \(\rank L_r+\rank R_r\) pivots and the residual bilinear form on their respective kernels. This is precisely the displayed rank.
+\end{proof}
+The image of the normalized matrix acting on \((\Rp)^N\) has cardinality \(p^{3u_D+2r_D+w_D}\). The saturated carrier is sufficient for all attainable operators in the family; minimality of this carrier for the restricted set of Lie polynomials is not asserted.
+
+\section{Secondary structure and locality of the third layer}
+We first record the second-layer classification for fixed multidegree. Let \(\rho=(-2)^{a-b_1}\) for multidegree \((a,b_1)\). On the cyclic coordinate, expand the pure lift using \eqref{eq:cyclo}. In \(P(M)/p^{k+1}\), the paths using the first summand at every step give a single coefficient \(\beta_P\in\OO\) times the automorphism \(\sigma_\rho\). Every path with another summand has cyclic coefficient depth at least \(n\). Let \(\nu=\vpi(\beta_P)\), with \(\nu=+\infty\) for zero.
+
+\begin{proposition}[Secondary profile]\label{prop:secondary}
+If \(\nu=0\), then \((u_D,r_D)=(1,p-2)\). If \(0<\nu<n\), then \((u_D,r_D)=(0,p-\nu)\), with \(\nu\) even. If \(\nu\ge n\), then \(u_D=0,\ r_D\le2\), and \(r_D\le1\) for \(q\ge2\).
+\end{proposition}
+\begin{proof}
+The leading line in Theorem~\ref{thm:word} is nonzero for \(P\) exactly when \(\beta_P\bmod\pi\ne0\). Conjugation \(\zeta\mapsto\zeta^{-1}\) sends the first coefficient \(g_X=-p/(1-\zeta^{\alpha_X^{-1}})\) to \(-\zeta^{\alpha_X^{-1}}g_X\). Since \(\alpha_X^{-1}=(1-\rho_X)/3\), the accumulated exponent telescopes to \(v=(1-\rho)/3\) in \(\Fp\) independently of word order, and the sign is positive as \(m\) is even. Thus \(\zeta^{v/2}\beta_P\) is invariant under conjugation; as \(\overline{\pi}\equiv-\pi\pmod{\pi^2}\), its finite depth is even.
+
+At precision \(p^2\) the wrap contribution is \(p\gamma J_N\) (Theorem~\ref{thm:budget}) and the group correction vanishes. The magnetic sum of the pure operator divided by \(p^{k+1}\) is divisible by \(p^q\). For \(q\ge2\) its centered part vanishes at this precision. For \(q=1\) the centered part, after dividing by \(p^{k+1}\), is a multiple of \(c e^T\) plus a possible \(cc^T\) term. Indeed \eqref{eq:magnet} shows that the \(c\)-to-\(c\) coefficient is a common scalar times the product of the signs of the first and last letter, since \(R_A^c\equiv-c,\ R_B^c\equiv c\). That sign product is invariant under reversal, whereas reversing an even-degree Lie polynomial negates it. This coefficient cancels; the same argument applies to the transpose.
+
+In the unit-leading case, the next Smith rank is the field rank of the divided operator from the kernel of its leading map to the cokernel (a unit pivot proves this fact). On the kernel \(e^\perp\) the image is in the zero-sum block-constant space modulo \(\Fp e\), of dimension \(p-2\). Inputs with \(a=0,z=\pi^j,\ 1\le j\le n-1\), exist by lattice compatibility. Their cyclic outputs after division have successive nonzero leading coefficients of depths \(j\) because \(\beta_P\) is a unit, proving equality.
+
+If \(0<\nu<n\), the first residue is zero, and the cyclic projection of \(D/p\bmod p\) has rank \(n-\nu\). Indeed it is multiplication by \(\beta_P\) followed by a Galois map on \(\OO/p\OO\); all other paths vanish and the wrap correction is constant. A vector in the kernel of that projection must have input cyclic depth at least \(n-\nu\), hence zero first moment and zero centered output. The remaining output is constant. Take input \(a=0,z=\pi^{n-\nu}\): its divided output has cyclic depth exactly \(n\), other paths have strictly greater depth, and its magnetic and centered outputs vanish at the requisite residue. The lattice condition gives a nonzero constant modulo \(p\). This proves \(r_D=n-\nu+1\).
+If \(\nu\ge n\), the cyclic projection is zero and the divided operator has image and row space in \(\operatorname{span}(e,c)\), with no \(cc^T\) term by reversal. Thus its rank is at most two, or at most one at repeated resonances where the centered output and its transpose vanish.
+\end{proof}
+
+For the third layer set \(h_i[(y,u)]=y^i,\ 1\le i\le n-1\), and let the positive-degree flag mean the span of their specified integral lifts. True integral powers and their least-residue lifts both satisfy the results below.
+
+\begin{lemma}[Pure degree bounds]\label{lem:degrees}
+For a normalized pure run \(V\) of length residue \(r\), if \(i+r<n\), \(Vh_i\) is divisible by \(p\) and its divided block reduction belongs to \(H_{i+r}\), with possible centered part in \(\Fp c\). If \(i+r\ge n\), its undivided block reduction belongs to \(H_{i+r-n}\), with no centered part. These statements hold also for transposed runs.
+\end{lemma}
+\begin{proof}
+The input cyclic depth is at least \(n-i\), by polynomial expansion, and both input moments vanish modulo \(p\). The normalized run adds at least \(n-r\). If \(i+r<n\), the output cyclic depth is at least \(n+1\), the magnetic sum after normalization is divisible by \(p^2\), and the centered output by \(p\). Thus the lattice criterion gives divisibility of the vector; after division the cyclic depth is at least \(n-i-r\). For \(i+r\ge n\) the cyclic depth is at least \(2n-i-r\), and the moment bounds eliminate the centered residue. Transposition exchanges the two kinds of pure letters.
+\end{proof}
+
+\begin{lemma}[Local mixed-pair Gram cancellation]\label{lem:gram}
+For \(a,d_1\ge0,\ a+d_1\le n-3\), put \(h_0=e\). Then
+\[
+ h_a^TE_AE_Bh_{d_1}=h_a^TE_BE_Ah_{d_1}=0\quad\bmod p .
+\]
+\end{lemma}
+\begin{proof}
+These are Gram pairings of same-side wrap images, since \(E_B=E_A^T\). In block \(y\) the negative wrap image of \(h_j\) is \(\alpha_j C_1(r)+\beta_j C_2(r)\), with \(\alpha_j=(-1-y)^j,\ \beta_j=(-2-y)^j\) and counts \eqref{eq:counts}.
+For generic \(k=k_X\) (\(k\ge2\) for \(A\), \(k\ge1\) for \(B\)), set \(L=k+r+1,\ V=\max(0,k+r-p),\ I=\mathbf1_{r\ge p-k+1}\).
+The expressions modulo \(p\) are
+\[
+ A:\ \alpha_jL+(\beta_j-\alpha_j)V-\beta_jI,\qquad
+ B:\ \alpha_jL+(\beta_j-\alpha_j)V.
+\]
+The sums over \(r=0,\ldots,p\) of \(L^2,LV,V^2,LI,VI,I^2\) are respectively
+\[
+ (k+1)^2,\quad\sum_{z=1}^k(z+1)z,\quad\sum_{z=1}^kz^2,\quad
+ \sum_{z=1}^k(z+1),\quad\sum_{z=1}^k z,\quad k
+\]
+modulo \(p\), polynomials of degrees at most \(2,3,3,2,2,1\). Each cubic term is multiplied by at least one difference \(\beta_j-\alpha_j\), of degree at most \(j-1\) (zero for \(j=0\)). The block Gram sum is therefore polynomial in \(y\) of degree at most \(a+d_1+2\).
+At the exceptional \(k=0\) for \(B\), the actual second count adds \(r\), whose squared sum and cross sum with \(r+1\) vanish. For \(A,k=1\), the actual second count adds \(r\) again and its cross sums with \(L,V\) vanish (\(V\) is supported at \(r=p\)); at \(A,k=0\) it adds \(\max(0,r-1)\), whose squared sum and cross sum with \(r+1\) vanish by writing \(r-1+\mathbf1_{r=0}\). Thus the polynomial identity extends to all \(y\). Since \(a+d_1+2<n\), summation over \(y\) gives zero.
+\end{proof}
+
+\begin{theorem}[Termwise locality on the positive-degree flag]\label{thm:locality}
+Mark two letters as wraps in any resonant associative word of length \(m\), and normalize by \(p^k\). Its pairing with \(h_i,h_j\), \(1\le i,j\le n-1\), vanishes modulo \(p^3\) whenever the two marked wraps are separated by a nonempty pure run, or are adjacent of different types. The only potentially nonzero terms have adjacent equal types and pure runs at both ends. Every double-wrap pairing vanishes if \(i+j\le n+1=p\).
+\end{theorem}
+\begin{proof}
+Endpoint double wraps already vanish by Lemma~\ref{lem:retained}. For an adjacent pair with two nonempty pure runs of residues \(r_L,r_U\), the basic excess is \(1+\delta\) and \(r_L+r_U=n\delta-2\). Only \(\delta=1\) is relevant. Both ends must be nondivisible by Lemma~\ref{lem:degrees}. Their reduced degrees are \(a=i+r_L-n\ge0\), \(d_1=j+r_U-n\ge0\), with \(a+d_1=i+j-n-2\). This is impossible if \(i+j\le n+1\); otherwise it is at most \(n-4\), so Lemma~\ref{lem:gram} kills mixed adjacent types.
+
+Now consider separated wraps \(L E_X V E_Y U'\) with three nonempty pure runs (each normalized by its own word depth), whose residues are \(r_L,r_V,r_U\). Their basic excess is \(\delta\) with \(r_L+r_V+r_U=n\delta-2\). Put \(T=i+j-n-2\le n-4\). If \(\delta\ge3\), the result is immediate. For \(\delta=2\), any divisible end suffices; for \(\delta=1\), two divisible ends suffice.
+
+Suppose \(\delta=2\) with neither end divisible, or \(\delta=1\) with exactly one divisible end. In the second case transpose if needed so the right end is divisible, and divide it by \(p\). Let \(a=i+r_L-n\), and \(d_1=j+r_U-n\) in the first case or \(j+r_U\ge1\) in the second. The two outer block reductions lie in \(H_a,H_{d_1}\), with possible ramp only on the divided side. There is already total excess two, and
+\[
+ a+d_1+r_V=n+T.
+\]
+The normalized middle run acting on the right wrapped vector has cyclic depth at least \(2n-d_1-1-r_V=n-1-T+a\). If \(a\ge T+2\), then \(d_1+r_V\le n-2\): the middle magnetic and centered residues vanish by Lemma~\ref{lem:moments}, unless \(d_1=n-2,r_V=0\), when the nonempty middle run has length at least \(n\) and the basic bounds suffice. The cyclic depth is at least \(n+1\), so the output is zero modulo \(p\). If \(a\le T+1\), its block part has degree at most \(T+1-a\), with possible ramp. The final wrapped contraction with \(H_a\) is a polynomial sum of degree at most \(T+2\), or at most \(a+2\le T+3\) for the ramp contribution. Both are below \(n\), hence the contraction vanishes modulo \(p\).
+
+It remains that \(\delta=1\) and neither end is divisible. Now \(a+d_1+r_V=T\), impossible for \(T<0\). For \(0\le T\le n-4\), the right wrapped polynomial has both moments zero and its middle output has cyclic depth at least \(2n-1-T+a\ge n+1\); therefore the middle output is divisible by \(p\). The same holds on the transposed side. The two end vectors can consequently be replaced by polynomial lifts of their reductions in the remaining contraction modulo \(p^2\): the errors are multiples of \(p\) paired with an already \(p\)-divisible vector. After dividing the middle output by \(p\), its block degree is at most \(T+1-a\), and its centered part lies in \(\Fp c\). The preceding degree argument gives another factor of \(p\), so the entire normalized term vanishes modulo \(p^3\).
+\end{proof}
+In particular, if \(D^{[2]}\) denotes the two-wrap coefficient in the marked Lie expression, the exact internal law is
+\[
+ \frac{h_i^T D^{[2]} h_j}{p^2}
+ =\sum_W c_W
+ \sum_{\substack{W=LXXU',\ \text{marked pair}\\
+ r_L+r_U=n-2,\ i+r_L\ge n,\ j+r_U\ge n}}
+ l_i^T E_X^2 u_j\quad\text{in }\Fp ,
+\]
+where \(l_i,u_j\) are the respective normalized transposed-left and right pure-run outputs reduced modulo \(p\), and \(c_W\) are associative word coefficients. This equality refers to the indicated flag only, not the entire operator. The group correction for \(s=1\) is pure and does not change this marked coefficient.
+
+\section{Compact computation}
+The central carrier does not require construction of the full \(N\)-square matrix. Define local moments
+\begin{equation}
+ G_0=U^TU,\qquad G_X=U^TE_XU,\qquad G_{XY}=U^TE_XE_YU.
+ \label{eq:mom}
+\end{equation}
+All are \(d\)-square. A wrap action can be calculated by suffix sums for \(A\) in each input block, with two threshold lookups per output row, or by interval differences followed by prefix sums for its transpose \(B\). Hence one wrap action costs \(O(N)\) arithmetic operations on an explicit vector. The projection \(U^T v\) uses block sums, a weighted global coordinate sum, and endpoint differences, also costing \(O(N)\). Stream each column of \(U\) in turn, compute the two single and four double wrap actions and project. The local moments cost \(O(dN)=O(p^3)\) arithmetic operations using \(O(N+d^2)=O(p^2)\) live scalar storage. Integer bit costs are not included.
+
+For completeness an explicit transfer for the core is described next. Its state consists of four \(d\)-vectors (pure, open wrap \(A\), open wrap \(B\), merged adjacent pair). For a letter \(X\) let
+\[
+ T_X^{\rm tr}=\begin{pmatrix}
+ L_XG_0&L_XG_A&L_XG_B&L_X\\
+ p^2\mathbf1_{X=A}I&0&0&0\\
+ p^2\mathbf1_{X=B}I&0&0&0\\
+ 0&p^2G_{XA}&p^2G_{XB}&0
+ \end{pmatrix},\quad
+ Z_X=(L_X,0,0,0)^T .
+\]
+The first block closes a pending wrap by applying a pure letter, the next two open one, and the fourth records the \(U^T\)-projection of two adjacent wraps for closure by a pure letter. Starting at the rightmost pure letter, take the pure output block on the left. The transfer evaluates every word with pure endpoints, including some words with extra isolated wraps; these vanish at the specified precision by Theorem~\ref{thm:budget}. No retained word is omitted.
+For a bracket propagate
+\[
+ T_{[P,Q]}=T_PT_Q-T_QT_P,\qquad Z_{[P,Q]}=T_PZ_Q-T_QZ_P.
+\]
+The pure group correction follows \eqref{eq:J} with core multiplication \(L_1G_0L_2\). A left single endpoint wrap requires a pure suffix and a right single endpoint wrap a pure prefix. Their signed coefficients are obtained by concatenation: to strip a fixed first letter from \(PQ\), strip it from \(P\) and concatenate \(Q\) (if \(P\) is the one-letter word of that type, return \(Q\)); stripping the last letter is the analogous right operation. Subtract the reversed product for each bracket. Multiply the endpoint coefficients by \(p^2\) and normalize, placing the right endpoint in the column of the transposed wrap. This supplies all blocks in \eqref{eq:K}. Calculations take place modulo \(p^{k+3}\) before exactly dividing by \(p^k\).
+
+The transfer dimension is \(4d\), with \(O(p^3)\) modular arithmetic operations per bracket under naive dense multiplication; this does not account for the bit lengths of the moduli, the evaluation schedule, or I/O. At small \(p\) or many repeated queries, preprocessing and generic local Smith algorithms may be preferable. The exact reduction concerns the output carrier size \(3d\), not the transfer dimension.
+
+\section{Exact examples and reproducibility}
+\subsection{First two layers do not determine the third}
+At \(p=11,\ q=1\), write \(C=[A,B]\), \(L=[A,[A,C]]\), \(C'=[B,A]\). Direct integer modular evaluation gives the following three live polynomials of length ten. They have equal first and second Smith multiplicities but all three distinct indicated third multiplicities:
+\[
+\begin{array}{l|ccc}
+ P & u_D&r_D&w_D\\\hline
+ \ad_A^9 B &1&9&2\\
+ {[[C,L],L]} &1&9&1\\
+ {[[B,[C',B]],[[C',A],[B,C']]]} &1&9&0
+\end{array}
+\]
+These polynomials need not have the same multidegree; each individually has fixed multidegree. Thus no function of \(p,q,u_D,r_D\) alone determines \(w_D\) even for live polynomials.
+
+For \(p=11,\ q=1\), let \(C_{\rm in}(w)\) start from \([A,B]\) and introduce the left brackets specified by the word \(w\) in chronological order (the last letter of \(w\) is outermost). The combination
+\begin{align*}
+ P={}&C_{\rm in}(ABABABBA)+7C_{\rm in}(BBBABAAA)
+   +C_{\rm in}(ABABBBAA)\\
+   &+10C_{\rm in}(AABBAABB)+7C_{\rm in}(BAAABABB)
+\end{align*}
+has multidegree \((5,5)\) and profile \((0,2,18)\). It is a dark rank-two example for Proposition~\ref{prop:secondary}; an unrestricted odd-secondary-rank rule for compositions is false.
+
+There is also a dark example with zero first two Smith multiplicities and a nonzero third one. Set \(p=7,q=2\), and now define \(C_{\rm out}(w)=\ad_{w_1}\cdots\ad_{w_{10}}[A,B]\) with leftmost letter outermost. Use the polynomial with coefficients and words in Table~\ref{tab:witness}. This is fixed multidegree \((6,6)\) of length \(12\). The dense calculation gives
+\[
+ (u_D,r_D,w_D)=(0,0,12),\qquad
+ \left(\frac{h_i^TD^{[2]}h_j}{p^2}\right)_{1\le i,j\le5}
+ =\operatorname{diag}(0,0,0,0,2)\quad\text{in }\mathbb F_7.
+\]
+The zero polynomial with the same homogeneous degree has no third entries. The internal double pairing can therefore be nonzero beyond the first allowed degree diagonal. These examples are exact finite certificates, not classifications of all trees. The script evaluates wraps independently through marker values \(0,+1,-1\); the second marked coefficient is extracted by the inverse of two modulo \(p^3\).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{r l@{\qquad}r l}
+\toprule
+Coefficient&Outermost-first word&Coefficient&Outermost-first word\\
+\midrule
+3&\texttt{ABAABABABB}&2&\texttt{AAAABBABBB}\\
+2&\texttt{ABABABBBAA}&2&\texttt{AABBBABBAA}\\
+6&\texttt{AAABABABBB}&4&\texttt{BABBBAAABA}\\
+6&\texttt{BABABAAABB}&3&\texttt{ABABAABBBA}\\
+4&\texttt{BBBBABAAAA}&4&\texttt{ABBAABABAB}\\
+2&\texttt{BABAAABABB}&1&\texttt{BAABAABABB}\\
+6&\texttt{BBAAABBAAB}&6&\texttt{BBABBAAAAB}\\
+5&\texttt{BBAABBAABA}&1&\texttt{BBAAABABAB}\\
+5&\texttt{BAAABBABAB}&2&\texttt{AABBBBABAA}\\
+5&\texttt{ABBABBBAAA}&1&\texttt{BBABAABBAA}\\
+\bottomrule
+\end{tabular}
+\caption{The dark third-layer witness at \(p=7,q=2\). Each row contributes the two displayed weighted terms.}
+\label{tab:witness}
+\end{table}
+
+\subsection{Independent reference checks}
+The companion package contains the compact implementation (\texttt{verify\_QRC\_M.py}), the direct reference audit (\texttt{verify\_QRC\_N.py}), a separate witness verifier and machine-readable results. The reference code constructs the matrices directly from \eqref{eq:family}, checks saturation via independent column reduction and the boundary coefficient matrix via direct wrap sums. It verifies the group operators using modular Gauss--Jordan inversion and full group multiplication, rather than just formal Lie coefficients. An independent local diagonalization obtains the Smith profile from the dense normalized result. Additional small synthetic checks compare against integer Smith forms from SymPy. The five explicit examples in this section were rerun directly on the full matrices. Python object integers are used for large modular products; the field checks use bounded integer arithmetic at the stated small primes.
+
+\begin{table}[H]\centering
+\begin{tabular}{lr}
+\toprule
+Reference check & Successful / tested\\\midrule
+Saturation at primes 5 through 53 (11 selected)&11/11\\
+Explicit small-prime minors&3/3\\
+Boundary matrices from direct wrap sums&8/8\\
+Full group scenarios, \(p=5,7;\ q=1,2;\ s=1,2\)&16/16\\
+Synthetic arrowhead profiles&135/135\\
+Independent integer-Smith cross-checks (subset)&3/3\\
+Local mixed-pair Gram entries&1502/1502\\
+Separated marked words (zero flag pairing)&30/30\\
+Mixed adjacent marked words (zero flag pairing)&32/32\\
+Equal adjacent words (nonzero detected)&24/32\\
+Explicit full-matrix witness computations&5/5\\
+\bottomrule
+\end{tabular}
+\caption{Deterministic audit with seed 20261227. The equal-adjacent row is a positive control, not an expected failure. Group scenarios can reuse trees, and none of these finite tests constitutes an exhaustive proof.}
+\label{tab:audit}
+\end{table}
+
+\subsection{Size and timing scope}
+The exact compact representation has \((3(p+2))^2\) entries instead of \(p^2(p+1)^2\). The ratio grows as \(p^2/9\), and is a representation-size ratio, not automatically an execution speedup.
+\begin{table}[H]\centering
+\begin{tabular}{rrrr}
+\toprule
+\(p\)&Full dimension&Carrier dimension&Entry ratio\\\midrule
+5&30&21&2.04\\
+11&132&39&11.46\\
+17&306&57&28.82\\
+31&992&99&100.40\\
+43&1892&135&196.42\\
+101&10302&309&1111.54\\
+\bottomrule
+\end{tabular}
+\caption{Analytic dimensions for the complete third normalized precision.}
+\end{table}
+The supplied \texttt{benchmark\_QRC\_M.py} separately times two implementations of the same local transfer: explicit feature construction and streamed local moments. It also compares generic local Smith elimination with the arrowhead formula on the identical compact matrix. These are controlled internal comparisons, not comparisons with all published black-box local Smith algorithms, and do not include end-to-end native circuit compilation.
+
+A repeat run on Python 3.12.16 and NumPy 2.3.5, with three timing repetitions per preprocessing method, yielded Table~\ref{tab:bench}. Peak Python allocations were measured separately with tracemalloc. The rank comparison uses five repetitions per method. These timings are local and workload-specific; the preprocessing gain may be amortized over repeated queries.
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$p$&Explicit (s)&Streamed (s)&Time ratio&Peak ratio&Smith ratio\\\midrule
+5&0.0024&0.0020&1.23&1.89&1.37\\
+11&0.0194&0.0081&2.40&3.62&1.94\\
+17&0.0789&0.0237&3.33&4.82&2.88\\
+31&0.6788&0.1141&5.95&7.43&5.09\\
+43&2.2013&0.2480&8.88&9.46&5.44\\
+\bottomrule
+\end{tabular}
+\caption{Repeated local benchmark. Ratios are explicit/streamed time and peak allocation, and generic/arrowhead Smith time on the same $K$. These are not end-to-end or external-competitor ratios.}
+\label{tab:bench}
+\end{table}
+
+\section{Relation to prior methods and limits}
+Local Smith computations over finite and local rings are established techniques \cite{elsheikh}; our reduction does not supersede general black-box methods. The exact canonical feature saturation, word-depth law, wrap budget and internal locality are the results specific to the present structured family. A targeted literature comparison has not identified an equivalent combination for this particular family, but priority for all related structured matrices is not established by this observation.
+
+Modular stabilizer and Clifford representations in arbitrary dimension are classical \cite{hostens}, and efficient reversible linear circuit synthesis is likewise established \cite{patel}. The leading rank-one residue may be implemented as a modular reversible shear: compute a weighted source sum in one source register, distribute it to the targets, then uncompute. For \(N\) active sources and targets, assuming all weights nonzero, this gives \(3N-2\) logical weighted SUM operations compared with \(N^2\) direct source-to-target operations in the cross-only implementation. It is not an advantage over a general optimized compiler supplied with the same rank-one matrix, and the base-\(p\) digit operations required at higher precision have carry costs. Results on product formulas for unitary exponentials of commutators \cite{childs} and on \(T\)-count optimization \cite{amy,kim} concern different metrics and tasks.
+
+A strict obstruction prevents interpreting the congruence depth as small physical unitary error. Let \(h\ge2\), \(G=I+p^{h-1}E_{12}\) over \(\mathbb Z/p^h\mathbb Z\), with \(E_{12}\) the usual elementary matrix. Then \(G\equiv I\pmod{p^{h-1}}\), but its permutation representation \(U_G|x\rangle=|Gx\rangle\) satisfies
+\[
+ \|(U_G-I)|(0,1)\rangle\|_2=\sqrt2
+\]
+because the two resulting basis states are distinct and orthogonal. Thus arbitrary high modular congruence does not imply convergence in the complex operator norm. No physical error bound, hardware speedup, or universal \(T\)-count reduction follows from the present arithmetic result.
+
+Nevertheless, without assuming any analogy between \(p\)-adic depth and physical quantum noise, the three Smith multiplicities \((u_D,r_D,w_D)\) directly determine exact spectral and fidelity observables of the ideal modular permutation unitary at the matched register modulus.
+
+\begin{proposition}[Exact spectrum and process fidelity of the modular unitary]\label{prop:unitary}
+Let \(t\ge3\) and \(h=t+3\). Suppose \(G\in\operatorname{GL}_N(\mathbb Z/p^h\mathbb Z)\) satisfies \(G\equiv I+p^t D\pmod{p^h}\) for some \(D\in M_N(\Rp)\) with Smith multiplicities \((u_D,r_D,w_D)\) (in particular, \(G\) from Section~2 where \(t=ms+k\ge6\) and \(D=D_{\rm G}\)). Let \(U_G\) be the permutation unitary \(U_G|x\rangle=|Gx\bmod p^h\rangle\) on \(\mathcal H=\mathbb C^{(p^h)^N}\). Then:
+\begin{enumerate}
+\item The entanglement (process) fidelity between \(U_G\) and \(I\) is
+\[
+ F_e(U_G,I)=\left|\frac{\operatorname{Tr}(U_G)}{p^{hN}}\right|^2=p^{-2(3u_D+2r_D+w_D)},
+ \qquad
+ F_{\mathrm{avg}}(U_G,I)=\frac{p^{hN}F_e(U_G,I)+1}{p^{hN}+1}.
+\]
+More generally, for two modular maps \(G_1,G_2\in\operatorname{GL}_N(\mathbb Z/p^h\mathbb Z)\) with \(G_1^{-1}G_2\equiv I+p^t D\pmod{p^h}\), one has \(F_e(U_{G_1},U_{G_2})=p^{-2(3u_D+2r_D+w_D)}\).
+\item The order of \(U_G\) divides \(p^3\), so every eigenvalue of \(U_G\) is a \(p^3\)-th root of unity. Setting
+\[
+ N_1=p^{hN-(3u_D+2r_D+w_D)},\quad
+ N_p=p^{hN-(2u_D+r_D)},\quad
+ N_{p^2}=p^{hN-u_D},\quad
+ N_{p^3}=p^{hN},
+\]
+the permutation \(x\mapsto Gx\) has \(c_1=N_1\) fixed points and \(c_{p^j}=(N_{p^j}-N_{p^{j-1}})/p^j\) cycles of length \(p^j\) for \(j\in\{1,2,3\}\). Every eigenvalue of exact multiplicative order \(p^j\) (\(0\le j\le3\)) has multiplicity
+\[
+ \mu(p^j)=\sum_{i=j}^{3} c_{p^i}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since \(t\ge3\) and \(h=t+3\), we have \(2t\ge h\), so the binomial expansion gives \(G^a=(I+p^t D)^a\equiv I+a p^t D\pmod{p^h}\) for every integer \(a\). In particular, \(G^{p^j}x\equiv x\pmod{p^h}\) if and only if \(p^j D x\equiv 0\pmod{p^3}\), which depends only on \(x\bmod p^3\) and lifts in \(p^{tN}\) ways to \((\mathbb Z/p^h\mathbb Z)^N\). Passing to the Smith basis of \(D\) over \(\Rp\), where the diagonal entries are \(1^{u_D},p^{r_D},(p^2)^{w_D},0^{N-u_D-r_D-w_D}\), counts the solutions of \(p^j D x\equiv 0\pmod{p^3}\) directly and yields \(N_1,N_p,N_{p^2},N_{p^3}\) with \(G^{p^3}\equiv I\pmod{p^h}\). Since \(U_G\) is a permutation matrix, \(\operatorname{Tr}(U_G)=N_1\), giving \(F_e(U_G,I)\) and \(F_{\mathrm{avg}}(U_G,I)\); for a pair \((G_1,G_2)\), apply the same count to \(U_{G_1}^\dagger U_{G_2}=U_{G_1^{-1}G_2}\). Finally, every cycle of length \(p^i\) contributes each \(p^i\)-th root of unity with multiplicity \(1\), so an eigenvalue of exact order \(p^j\) occurs in precisely those cycles with \(i\ge j\), giving \(\mu(p^j)=\sum_{i=j}^3 c_{p^i}\).
+\end{proof}
+
+\begin{remark}[Scope of the unitary observable]\label{rem:unitary_scope}
+Proposition~\ref{prop:unitary} gives an exact quantum-information observable computable in \(O(p^3)\) arithmetic operations via Theorem~\ref{thm:main}, despite the Hilbert-space dimension \(p^{hN}\). Three boundaries remain: (i) the formulas are exact at the matched modulus \(h=t+3\), whereas higher moduli \(h>t+3\) expose fourth- and higher-layer invariants; (ii) for generic live profiles such as \((1,9,w_D)\) at \(p=11\), \(F_e=11^{-42-2w_D}\) is exponentially small and not directly resolvable by finite sampling, whereas on a dark third-layer witness \((0,0,w_D)\) (such as Table~\ref{tab:witness}, \(p=7\), \(w_D=12\)) the probability of measuring a nontrivial eigenphase in ideal phase estimation on the maximally mixed state jumps from \(0\) (at \(w_D=0\)) to \(\frac{p-1}{p}(1-p^{-w_D})\approx 6/7\); and (iii) this establishes an exact analytical benchmark for modular permutation unitaries, not quantum hardware speedup or commercial advantage.
+\end{remark}
+
+\section{Conclusion}
+The canonical family has exact mixed-word valuations and a leading resonance at every multiple of \(p-1\). At the third normalized precision, the global wrap constraint and the all-prime saturated feature theorem give a uniform, exact Smith reduction from dimension \(p(p+1)\) to \(3(p+2)\). The locality theorem identifies the only possible double-wrap contributions on the positive-degree flag without imposing that restriction on the full matrix, and Proposition~\ref{prop:unitary} translates the resulting Smith triple into exact spectral multiplicities and process fidelity for the matched-modulus permutation unitary. These conclusions hold for the stated prime range, resonant lengths and homogeneous fixed-multidegree operators, including the step-one group correction. They do not establish a scalar classification of all third-layer multiplicities, minimality within the attainable Lie family, or an extension to the fourth precision. Determining those quantities is not needed for the exact three-layer result.
+
+\paragraph{Data and code availability.} The accompanying archive contains the editable \LaTeX\ source, the compact evaluator, the independent reference audit, the explicit-example verifier, their exact outputs, and instructions. No proprietary data are needed to reproduce the reported calculations.
+
+\paragraph{Review status.} This manuscript consolidates the author's mathematical research and its internal computational audit. It has not undergone external peer review. The finite tests complement, rather than substitute for, the analytic arguments.
+
+\begin{thebibliography}{9}
+\bibitem{elsheikh}
+M. Elsheikh, M. Giesbrecht, A. Novocin and B. D. Saunders,
+\emph{Fast Computation of Smith Forms of Sparse Matrices Over Local Rings},
+2012, \href{https://arxiv.org/abs/1201.5365}{arXiv:1201.5365}.
+\bibitem{hostens}
+E. Hostens, J. Dehaene and B. De Moor,
+\emph{Stabilizer states and Clifford operations for systems of arbitrary dimensions, and modular arithmetic},
+Phys. Rev. A \textbf{71} (2005), 042315.
+\href{https://doi.org/10.1103/PhysRevA.71.042315}{doi:10.1103/PhysRevA.71.042315}.
+\bibitem{patel}
+K. N. Patel, I. L. Markov and J. P. Hayes,
+\emph{Efficient Synthesis of Linear Reversible Circuits},
+2003, \href{https://arxiv.org/abs/quant-ph/0302002}{arXiv:quant-ph/0302002}.
+\bibitem{childs}
+A. M. Childs and N. Wiebe,
+\emph{Product Formulas for Exponentials of Commutators},
+2012, \href{https://arxiv.org/abs/1211.4945}{arXiv:1211.4945}.
+\bibitem{amy}
+M. Amy and M. Mosca,
+\emph{T-count optimization and Reed-Muller codes},
+2016, \href{https://arxiv.org/abs/1601.07363}{arXiv:1601.07363}.
+\bibitem{kim}
+A. Kissinger and J. van de Wetering,
+\emph{Reducing T-count with the ZX-calculus},
+2019, \href{https://arxiv.org/abs/1903.10477}{arXiv:1903.10477}.
+\end{thebibliography}
+\end{document}
