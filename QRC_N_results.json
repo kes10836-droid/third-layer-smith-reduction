@@ -1,0 +1,3128 @@
+{
+  "seed": 20261227,
+  "saturation": [
+    {
+      "p": 5,
+      "rank": 21,
+      "N": 30,
+      "boundary_matrix": null,
+      "small_minor": 1
+    },
+    {
+      "p": 7,
+      "rank": 27,
+      "N": 56,
+      "boundary_matrix": null,
+      "small_minor": 6
+    },
+    {
+      "p": 11,
+      "rank": 39,
+      "N": 132,
+      "boundary_matrix": null,
+      "small_minor": 8
+    },
+    {
+      "p": 13,
+      "rank": 45,
+      "N": 182,
+      "boundary_matrix": true
+    },
+    {
+      "p": 17,
+      "rank": 57,
+      "N": 306,
+      "boundary_matrix": true
+    },
+    {
+      "p": 19,
+      "rank": 63,
+      "N": 380,
+      "boundary_matrix": true
+    },
+    {
+      "p": 23,
+      "rank": 75,
+      "N": 552,
+      "boundary_matrix": true
+    },
+    {
+      "p": 29,
+      "rank": 93,
+      "N": 870,
+      "boundary_matrix": true
+    },
+    {
+      "p": 31,
+      "rank": 99,
+      "N": 992,
+      "boundary_matrix": true
+    },
+    {
+      "p": 43,
+      "rank": 135,
+      "N": 1892,
+      "boundary_matrix": true
+    },
+    {
+      "p": 53,
+      "rank": 165,
+      "N": 2862,
+      "boundary_matrix": true
+    }
+  ],
+  "group": [
+    {
+      "p": 5,
+      "q": 1,
+      "s": 1,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            0,
+            [
+              0,
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 5,
+      "q": 1,
+      "s": 1,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            0,
+            [
+              0,
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              0,
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 5,
+      "q": 1,
+      "s": 2,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            0,
+            [
+              0,
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 5,
+      "q": 1,
+      "s": 2,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            0,
+            [
+              0,
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              0,
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "s": 1,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            0,
+            [
+              1,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    [
+                      0,
+                      [
+                        0,
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "s": 1,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            0,
+            [
+              1,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    [
+                      0,
+                      [
+                        0,
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              0,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    [
+                      1,
+                      [
+                        0,
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "s": 2,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            0,
+            [
+              1,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    [
+                      0,
+                      [
+                        0,
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "s": 2,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            0,
+            [
+              1,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    [
+                      0,
+                      [
+                        0,
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              0,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    [
+                      1,
+                      [
+                        0,
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "s": 1,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            0,
+            [
+              1,
+              [
+                0,
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "s": 1,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            0,
+            [
+              1,
+              [
+                0,
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              0,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "s": 2,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            0,
+            [
+              1,
+              [
+                0,
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "s": 2,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            0,
+            [
+              1,
+              [
+                0,
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              0,
+              [
+                1,
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "s": 1,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            1,
+            [
+              0,
+              [
+                0,
+                [
+                  1,
+                  [
+                    1,
+                    [
+                      0,
+                      [
+                        1,
+                        [
+                          0,
+                          [
+                            0,
+                            [
+                              1,
+                              [
+                                0,
+                                1
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        1,
+        10
+      ]
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "s": 1,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            1,
+            [
+              0,
+              [
+                0,
+                [
+                  1,
+                  [
+                    1,
+                    [
+                      0,
+                      [
+                        1,
+                        [
+                          0,
+                          [
+                            0,
+                            [
+                              1,
+                              [
+                                0,
+                                1
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              1,
+              [
+                0,
+                [
+                  0,
+                  [
+                    0,
+                    [
+                      1,
+                      [
+                        1,
+                        [
+                          0,
+                          [
+                            1,
+                            [
+                              1,
+                              [
+                                0,
+                                1
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        5,
+        2
+      ]
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "s": 2,
+      "kind": 0,
+      "terms": [
+        [
+          1,
+          [
+            1,
+            [
+              0,
+              [
+                0,
+                [
+                  1,
+                  [
+                    1,
+                    [
+                      0,
+                      [
+                        1,
+                        [
+                          0,
+                          [
+                            0,
+                            [
+                              1,
+                              [
+                                0,
+                                1
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        1,
+        10
+      ]
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "s": 2,
+      "kind": 1,
+      "terms": [
+        [
+          2,
+          [
+            1,
+            [
+              0,
+              [
+                0,
+                [
+                  1,
+                  [
+                    1,
+                    [
+                      0,
+                      [
+                        1,
+                        [
+                          0,
+                          [
+                            0,
+                            [
+                              1,
+                              [
+                                0,
+                                1
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          -3,
+          [
+            0,
+            [
+              1,
+              [
+                0,
+                [
+                  0,
+                  [
+                    0,
+                    [
+                      1,
+                      [
+                        1,
+                        [
+                          0,
+                          [
+                            1,
+                            [
+                              1,
+                              [
+                                0,
+                                1
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "smith": [
+        0,
+        5,
+        2
+      ]
+    }
+  ],
+  "synthetic_arrowhead": 135,
+  "integer_smith_checks": [
+    {
+      "p": 5,
+      "d": 3,
+      "smith": [
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "p": 7,
+      "d": 3,
+      "smith": [
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "p": 13,
+      "d": 3,
+      "smith": [
+        1,
+        0,
+        4
+      ]
+    }
+  ],
+  "mixed_gram_pairs": 1502,
+  "locality": [
+    {
+      "p": 5,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": false
+    },
+    {
+      "p": 5,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": false
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        3,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        1,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        2,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        1,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        3
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        5,
+        6
+      ],
+      "zero": false
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        5,
+        6
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        2,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        2,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        2,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        2,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        3
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        2,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        9,
+        10
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        6,
+        7
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        2,
+        8
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        2,
+        9
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        2,
+        10
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": false
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        9,
+        10
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        8,
+        9
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        2,
+        10
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        5,
+        9
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        2,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        6,
+        7
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        6,
+        7
+      ],
+      "zero": true
+    },
+    {
+      "p": 7,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        6,
+        7
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        7,
+        8
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        8
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        2,
+        8
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        4,
+        8
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        5,
+        6
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        6,
+        7
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        2,
+        3
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        5,
+        7
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        1,
+        7
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        1,
+        6
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        7,
+        8
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        5,
+        6
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 1,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        16,
+        17
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "positions": [
+        13,
+        14
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_mixed",
+      "word": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        12,
+        13
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        13,
+        15
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        2,
+        10
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "separated",
+      "word": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        3,
+        11
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        17,
+        18
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        16,
+        17
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": false,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        4,
+        5
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        13,
+        14
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "positions": [
+        6,
+        7
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_mixed",
+      "word": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        6,
+        8
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        1,
+        17
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "separated",
+      "word": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        6,
+        9
+      ],
+      "zero": true
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "positions": [
+        3,
+        4
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "positions": [
+        16,
+        17
+      ],
+      "zero": false
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "reduced_lift": true,
+      "type": "adjacent_equal",
+      "word": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "positions": [
+        13,
+        14
+      ],
+      "zero": false
+    }
+  ],
+  "status": "PASS"
+}

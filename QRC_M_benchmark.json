@@ -1,0 +1,124 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "repeats": 3,
+  "scope": "preprocessing only; exact same local moments/transfer. Rank comparison vs generic Smith on identical K, not vs prior specialized dark rank solver",
+  "rows": [
+    {
+      "p": 5,
+      "N": 30,
+      "old_seconds": 0.0024382720000630798,
+      "new_seconds": 0.001979849999997896,
+      "old_samples": [
+        0.0023180809998848417,
+        0.0026537480000570213,
+        0.0024382720000630798
+      ],
+      "new_samples": [
+        0.001968061999832571,
+        0.0020695349999186874,
+        0.001979849999997896
+      ],
+      "speed_ratio": 1.2315438038566917,
+      "old_peak_bytes": 106344,
+      "new_peak_bytes": 56181,
+      "memory_ratio": 1.8928819351738133,
+      "direct_K_smith_seconds": 0.0007807289998709166,
+      "arrow_smith_seconds": 0.000570000999914555,
+      "smith_ratio": 1.36969759700062
+    },
+    {
+      "p": 11,
+      "N": 132,
+      "old_seconds": 0.019441228999994564,
+      "new_seconds": 0.008083837999947718,
+      "old_samples": [
+        0.019649593999929493,
+        0.019441228999994564,
+        0.01928501299994423
+      ],
+      "new_samples": [
+        0.008524263000026622,
+        0.008083837999947718,
+        0.008024999000099342
+      ],
+      "speed_ratio": 2.404950346620046,
+      "old_peak_bytes": 609640,
+      "new_peak_bytes": 168308,
+      "memory_ratio": 3.622168880861278,
+      "direct_K_smith_seconds": 0.0028705549998448987,
+      "arrow_smith_seconds": 0.001477561000001515,
+      "smith_ratio": 1.9427658146377413
+    },
+    {
+      "p": 17,
+      "N": 306,
+      "old_seconds": 0.07890806199998224,
+      "new_seconds": 0.023723154999970575,
+      "old_samples": [
+        0.07890806199998224,
+        0.07805115799988016,
+        0.08230745500009107
+      ],
+      "new_samples": [
+        0.02191588599998795,
+        0.023723154999970575,
+        0.024127855999950043
+      ],
+      "speed_ratio": 3.3262043771193213,
+      "old_peak_bytes": 1687948,
+      "new_peak_bytes": 350353,
+      "memory_ratio": 4.817849426150197,
+      "direct_K_smith_seconds": 0.008704925999836632,
+      "arrow_smith_seconds": 0.0030217430000902823,
+      "smith_ratio": 2.880763188522833
+    },
+    {
+      "p": 31,
+      "N": 992,
+      "old_seconds": 0.6788464989999738,
+      "new_seconds": 0.11413287599998512,
+      "old_samples": [
+        0.6595898190000753,
+        0.6788464989999738,
+        0.7455999559999782
+      ],
+      "new_samples": [
+        0.11855618599997797,
+        0.11129426899992723,
+        0.11413287599998512
+      ],
+      "speed_ratio": 5.947861149140431,
+      "old_peak_bytes": 7908524,
+      "new_peak_bytes": 1064920,
+      "memory_ratio": 7.426401983247568,
+      "direct_K_smith_seconds": 0.055346732999851156,
+      "arrow_smith_seconds": 0.01087635500016404,
+      "smith_ratio": 5.088720715627286
+    },
+    {
+      "p": 43,
+      "N": 1892,
+      "old_seconds": 2.2013043739998466,
+      "new_seconds": 0.24797179999995933,
+      "old_samples": [
+        2.1574715339997965,
+        2.370791203999943,
+        2.2013043739998466
+      ],
+      "new_samples": [
+        0.25474873500002104,
+        0.24797179999995933,
+        0.24045327099997849
+      ],
+      "speed_ratio": 8.877236742243301,
+      "old_peak_bytes": 19020975,
+      "new_peak_bytes": 2010295,
+      "memory_ratio": 9.461782972150854,
+      "direct_K_smith_seconds": 0.10609621399999014,
+      "arrow_smith_seconds": 0.019492296999942482,
+      "smith_ratio": 5.4429816044924415
+    }
+  ]
+}
